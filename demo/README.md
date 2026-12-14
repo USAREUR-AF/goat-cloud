@@ -2,12 +2,19 @@
 
 This directory runs the dashboard on your machine against an invented estate. It needs Python 3.11 or newer and the `boto3` package, which the dashboard code imports. It uses no cloud account and no credentials, and makes no AWS call.
 
+Start in the repository root.
+
 ```sh
-pip install boto3
-python3 demo/serve.py        # http://localhost:8888
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install boto3
+python3 demo/serve.py
 ```
 
-The estate is a company called `acme` with one AWS account, `123456789012`, in `us-east-1`: seven registered repositories that use Terraform, the Serverless Framework, Pulumi and CDK, about 150 resources, a temporary stack that is past its expiry and one that expires in five days, and a handful of resources made by hand. The scan has 27 findings across the four categories, and two notices of an expiry within 14 days.
+Open [the dashboard](http://localhost:8888) while the server is running.
+Check that the overview shows resources and findings. Press Ctrl+C to stop the server.
+
+The estate is a company called `acme` with one AWS account, `123456789012`, in `us-east-1`: seven registered repositories that use Terraform, the Serverless Framework, Pulumi and CDK, about 150 resources, a temporary stack that is past its expiry and one that expires in five days, and a handful of resources made by hand. The report includes four finding categories and two notices of an expiry within 14 days.
 
 | File | What it does |
 |---|---|
