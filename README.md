@@ -16,14 +16,30 @@ later with venv support. The demo makes no AWS calls.
 ```sh
 git clone https://github.com/USAREUR-AF/goat-cloud
 cd goat-cloud
+```
+
+On Linux or macOS, activate the environment in your shell.
+
+```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install boto3
-python3 demo/serve.py
+python demo/serve.py
+```
+
+On Windows, use PowerShell to run the virtual environment's Python directly.
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install boto3
+.\.venv\Scripts\python.exe demo\serve.py
 ```
 
 Open [the dashboard](http://localhost:8888) while the server is running.
-Check that the overview shows resources and findings. Press Ctrl+C to stop the server.
+Check the resource and finding counts on the overview. Select **View Findings**,
+then **Analysis**. Under **By Problem**, look for `tag_compliance`,
+`drift_detection`, `lifecycle_compliance` and `schedule_compliance`.
+Press Ctrl+C in the terminal to stop the server.
 
 To get a first report from your own AWS account, follow [docs/quickstart-aws.md](docs/quickstart-aws.md). It deploys the scanner with Terraform, runs one scan, and downloads the report.
 
