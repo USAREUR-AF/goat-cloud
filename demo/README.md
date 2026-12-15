@@ -2,12 +2,32 @@
 
 This directory runs the dashboard on your machine against an invented estate. It needs Python 3.11 or newer and the `boto3` package, which the dashboard code imports. It uses no cloud account and no credentials, and makes no AWS call.
 
+Start in the repository root.
+
+On Linux or macOS, activate the environment in your shell.
+
 ```sh
-pip install boto3
-python3 demo/serve.py        # http://localhost:8888
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install boto3
+python demo/serve.py
 ```
 
-The estate is a company called `acme` with one AWS account, `123456789012`, in `us-east-1`: seven registered repositories that use Terraform, the Serverless Framework, Pulumi and CDK, about 150 resources, a temporary stack that is past its expiry and one that expires in five days, and a handful of resources made by hand. The scan has 27 findings across the four categories, and two notices of an expiry within 14 days.
+On Windows, use PowerShell to run the virtual environment's Python directly.
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install boto3
+.\.venv\Scripts\python.exe demo\serve.py
+```
+
+Open [the dashboard](http://localhost:8888) while the server is running.
+Check the resource and finding counts on the overview. Select **View Findings**,
+then **Analysis**. Under **By Problem**, look for `tag_compliance`,
+`drift_detection`, `lifecycle_compliance` and `schedule_compliance`.
+Press Ctrl+C in the terminal to stop the server.
+
+The estate is a company called `acme` with one AWS account, `123456789012`, in `us-east-1`: seven registered repositories that use Terraform, the Serverless Framework, Pulumi and CDK, about 150 resources, a temporary stack that is past its expiry and one that expires in five days, and a handful of resources made by hand. The report includes four finding categories and two notices of an expiry within 14 days.
 
 | File | What it does |
 |---|---|
