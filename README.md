@@ -10,14 +10,36 @@ It does this with four small parts: a contract of tags that each repository appl
 
 ![The dashboard overview: resource and finding counts, job status, and links to findings, approvals and changes](docs/img/screens/overview.png)
 
-The screenshot is the dashboard running on this repository's synthetic demo data. To see it on your machine, with no cloud account:
+Try the dashboard with synthetic data. You need Git and Python 3.11 or
+later with venv support. The demo makes no AWS calls.
 
 ```sh
 git clone https://github.com/USAREUR-AF/goat-cloud
 cd goat-cloud
-pip install boto3            # imported by the dashboard code; the demo makes no AWS call
-python3 demo/serve.py        # http://localhost:8888
 ```
+
+On Linux or macOS, activate the environment in your shell.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install boto3
+python demo/serve.py
+```
+
+On Windows, use PowerShell to run the virtual environment's Python directly.
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install boto3
+.\.venv\Scripts\python.exe demo\serve.py
+```
+
+Open [the dashboard](http://localhost:8888) while the server is running.
+Check the resource and finding counts on the overview. Select **View Findings**,
+then **Analysis**. Under **By Problem**, look for `tag_compliance`,
+`drift_detection`, `lifecycle_compliance` and `schedule_compliance`.
+Press Ctrl+C in the terminal to stop the server.
 
 To get a first report from your own AWS account, follow [docs/quickstart-aws.md](docs/quickstart-aws.md). It deploys the scanner with Terraform, runs one scan, and downloads the report.
 
